@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>10th Student – Enter Marks</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --amber-50:  #fffbf2;
+      --amber-100: #fef3dc;
+      --amber-200: #fde5b4;
+      --amber-300: #fac97a;
+      --amber-400: #f5a623;
+      --amber-500: #e8931a;
+      --amber-600: #c97208;
+      --amber-700: #7c4a10;
+      --white:     #ffffff;
+      --shadow-sm: 0 2px 8px rgba(200,120,20,.12);
+      --shadow-md: 0 6px 24px rgba(200,120,20,.18);
+      --shadow-lg: 0 16px 48px rgba(200,120,20,.22);
+      --radius:    14px;
+      --transition: .22s cubic-bezier(.4,0,.2,1);
+    }
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--amber-50);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    nav {
+      background: var(--amber-300);
+      padding: 0 40px;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 2px 12px rgba(200,120,20,.2);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .nav-brand {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--amber-700);
+    }
+    .nav-links {
+      display: flex;
+      gap: 6px;
+      list-style: none;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--amber-700);
+      font-weight: 500;
+      font-size: .92rem;
+      padding: 6px 14px;
+      border-radius: 8px;
+      transition: background var(--transition);
+    }
+    .nav-links a:hover { background: rgba(255,255,255,.45); }
+    .breadcrumb {
+      padding: 14px 40px;
+      font-size: .84rem;
+      color: #a07040;
+    }
+    .breadcrumb a { color: var(--amber-600); text-decoration: none; font-weight: 500; }
+    .breadcrumb a:hover { text-decoration: underline; }
+    .breadcrumb .sep { margin: 0 8px; color: #c8a060; }
+    .breadcrumb span { color: var(--amber-700); font-weight: 600; }
+    main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 10px 20px 60px;
+    }
+    .page-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.1rem;
+      font-weight: 700;
+      color: var(--amber-700);
+      margin-bottom: 6px;
+      text-align: center;
+      animation: fadeDown .5s ease both;
+    }
+    .page-subtitle {
+      color: #b08040;
+      font-size: .97rem;
+      margin-bottom: 28px;
+      text-align: center;
+      animation: fadeDown .55s ease both;
+    }
+    .card {
+      background: var(--white);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-lg);
+      width: 100%;
+      max-width: 640px;
+      overflow: hidden;
+      animation: fadeUp .5s ease both;
+    }
+    .card-header {
+      background: linear-gradient(135deg, var(--amber-200) 0%, var(--amber-100) 100%);
+      padding: 22px 28px 18px;
+      border-bottom: 1.5px solid var(--amber-200);
+    }
+    .card-header label {
+      display: block;
+      font-weight: 600;
+      color: var(--amber-700);
+      font-size: 1rem;
+      margin-bottom: 10px;
+    }
+    .input-name {
+      width: 100%;
+      padding: 12px 16px;
+      border: 1.5px solid var(--amber-200);
+      border-radius: 10px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: .97rem;
+      color: var(--amber-700);
+      background: #fffdf7;
+      outline: none;
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+    .input-name::placeholder { color: #c8a870; }
+    .input-name:focus {
+      border-color: var(--amber-400);
+      box-shadow: 0 0 0 3px rgba(245,166,35,.15);
+    }
+    .marks-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    .marks-table th, .marks-table td {
+      padding: 14px 28px;
+      text-align: left;
+      border-bottom: 1.5px solid var(--amber-100);
+    }
+    .marks-table thead th {
+      background: var(--amber-100);
+      font-weight: 600;
+      color: var(--amber-700);
+      font-size: .9rem;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+    }
+    .marks-table tbody tr { transition: background var(--transition); }
+    .marks-table tbody tr:hover { background: #fffaf2; }
+    .marks-table td:first-child { color: var(--amber-700); font-weight: 500; }
+    .score-wrap { display: flex; align-items: center; gap: 8px; }
+    .score-input {
+      width: 72px;
+      padding: 8px 10px;
+      border: 1.5px solid var(--amber-200);
+      border-radius: 8px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: .97rem;
+      color: var(--amber-700);
+      background: #fffdf7;
+      outline: none;
+      text-align: center;
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+    .score-input::placeholder { color: #d4b07a; font-size: .85rem; }
+    .score-input:focus {
+      border-color: var(--amber-400);
+      box-shadow: 0 0 0 3px rgba(245,166,35,.15);
+    }
+    .score-input.error { border-color: #ef4444; box-shadow: 0 0 0 3px rgba(239,68,68,.12); }
+    .score-max { color: #b09060; font-size: .88rem; }
+    .total-row td {
+      background: var(--amber-100);
+      font-weight: 600;
+      color: var(--amber-700);
+      border-bottom: none;
+    }
+    .total-value {
+      display: inline-block;
+      padding: 8px 20px;
+      border: 1.5px solid var(--amber-200);
+      border-radius: 8px;
+      min-width: 110px;
+      text-align: center;
+      background: #fffdf7;
+      color: var(--amber-600);
+      font-size: 1.05rem;
+      font-weight: 700;
+      transition: color .2s;
+    }
+    .card-footer {
+      padding: 22px 28px;
+      display: flex;
+      justify-content: center;
+      background: var(--white);
+      border-top: 1.5px solid var(--amber-100);
+    }
+    .btn-submit {
+      background: linear-gradient(135deg, var(--amber-500) 0%, var(--amber-400) 100%);
+      color: var(--white);
+      border: none;
+      padding: 13px 56px;
+      border-radius: 10px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      letter-spacing: .04em;
+      box-shadow: var(--shadow-md);
+      transition: transform var(--transition), box-shadow var(--transition), filter var(--transition);
+    }
+    .btn-submit:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-lg);
+      filter: brightness(1.06);
+    }
+    .btn-submit:active { transform: translateY(0); }
+    .result-panel {
+      width: 100%;
+      max-width: 640px;
+      margin-top: 28px;
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+      animation: fadeUp .5s ease both;
+      display: none;
+    }
+    .result-panel.show { display: block; }
+    .result-header {
+      background: linear-gradient(135deg, #1e40af, #3b82f6);
+      padding: 20px 28px;
+      color: #fff;
+    }
+    .result-header h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      margin-bottom: 4px;
+    }
+    .result-header p { font-size: .9rem; opacity: .85; }
+    .result-body { background: var(--white); padding: 24px 28px; }
+    .stream-badge {
+      display: inline-block;
+      padding: 8px 22px;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 1rem;
+      margin-bottom: 16px;
+      color: #fff;
+    }
+    .stream-science  { background: linear-gradient(135deg, #ef4444, #dc2626); }
+    .stream-commerce { background: linear-gradient(135deg, #22c55e, #16a34a); }
+    .stream-arts     { background: linear-gradient(135deg, #f97316, #ea580c); }
+    .result-reason {
+      color: #64748b;
+      font-size: .95rem;
+      margin-bottom: 20px;
+      line-height: 1.6;
+    }
+    .career-list { list-style: none; display: flex; flex-wrap: wrap; gap: 10px; }
+    .career-list li {
+      background: var(--amber-100);
+      color: var(--amber-700);
+      padding: 7px 16px;
+      border-radius: 8px;
+      font-size: .88rem;
+      font-weight: 600;
+      border: 1px solid var(--amber-200);
+    }
+    .scores-summary {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(90px,1fr));
+      gap: 10px;
+      margin-top: 20px;
+    }
+    .score-chip {
+      background: var(--amber-50);
+      border: 1.5px solid var(--amber-200);
+      border-radius: 10px;
+      padding: 10px 8px;
+      text-align: center;
+    }
+    .score-chip .sub { font-size: .75rem; color: #a07040; font-weight: 600; display: block; margin-bottom: 4px; }
+    .score-chip .val { font-size: 1.15rem; font-weight: 700; color: var(--amber-600); }
+    .toast {
+      position: fixed;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      padding: 12px 28px;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: .95rem;
+      box-shadow: var(--shadow-lg);
+      opacity: 0;
+      transition: opacity .3s, transform .3s;
+      pointer-events: none;
+      white-space: nowrap;
+      z-index: 999;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    .toast.success { background: #166534; color: #fff; }
+    .toast.error   { background: #991b1b; color: #fff; }
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @media (max-width: 500px) {
+      nav { padding: 0 20px; }
+      .nav-links a { padding: 6px 8px; font-size: .82rem; }
+      .breadcrumb { padding: 12px 20px; }
+      .marks-table th, .marks-table td { padding: 12px 16px; }
+      .card-header, .card-footer { padding: 18px 16px; }
+      .result-header, .result-body { padding: 18px 16px; }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="nav-brand">10th Student</div>
+    <ul class="nav-links">
+      <li><a href="indexmn.html">Home</a></li>
+      <li><a href="group.html">Choose Group</a></li>
+      <li><a href="12th.html">12th</a></li>
+      <li><a href="about.html">About Us</a></li>
+      <li><a href="contect.html">Contact Us</a></li>
+      <li><a href="login.html">Login</a></li>
+    </ul>
+  </nav>
+  <div class="breadcrumb">
+    <a href="indexmn.html">Home</a>
+    <span class="sep">›</span>
+    <span>10th Student – Enter Marks</span>
+  </div>
+  <main>
+    <h1 class="page-title">Enter Your Marks</h1>
+    <p class="page-subtitle">Enter the marks for each subject to get AI career guidance</p>
+    <div class="card">
+      <div class="card-header">
+        <label for="studentName">Student Name:</label>
+        <input id="studentName" class="input-name" type="text" placeholder="Enter Student Name" autocomplete="off"/>
+      </div>
+      <table class="marks-table">
+        <thead>
+          <tr>
+            <th>Subject</th>
+            <th>Marks</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Tamil</td>
+            <td>
+              <div class="score-wrap">
+                <input class="score-input mark-input" type="number" min="0" max="100" placeholder="----" data-subject="Tamil"/>
+                <span class="score-max">/ 100</span>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td>English</td>
+            <td>
+              <div class="score-wrap">
+                <input class="score-input mark-input" type="number" min="0" max="100" placeholder="----" data-subject="English"/>
+                <span class="score-max">/ 100</span>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td>Maths</td>
+            <td>
+              <div class="score-wrap">
+                <input class="score-input mark-input" type="number" min="0" max="100" placeholder="----" data-subject="Maths"/>
+                <span class="score-max">/ 100</span>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td>Science</td>
+            <td>
+              <div class="score-wrap">
+                <input class="score-input mark-input" type="number" min="0" max="100" placeholder="----" data-subject="Science"/>
+                <span class="score-max">/ 100</span>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td>Social Science</td>
+            <td>
+              <div class="score-wrap">
+                <input class="score-input mark-input" type="number" min="0" max="100" placeholder="----" data-subject="Social Science"/>
+                <span class="score-max">/ 100</span>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+        <tfoot>
+          <tr class="total-row">
+            <td>Total</td>
+            <td><span class="total-value" id="totalDisplay">--- / 500</span></td>
+          </tr>
+        </tfoot>
+      </table>
+      <div class="card-footer">
+        <button class="btn-submit" onclick="handleSubmit()"> Submit</button>
+      </div>
+    </div>
+    <div class="result-panel" id="resultPanel">
+      <div class="result-header">
+        <h3> Career Recommendation</h3>
+        <p id="resultStudentName">Personalized guidance based on your marks</p>
+      </div>
+      <div class="result-body">
+        <div>
+          <p style="font-size:.85rem;color:#94a3b8;margin-bottom:8px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;">Recommended Stream</p>
+          <span class="stream-badge" id="streamBadge"></span>
+        </div>
+        <p class="result-reason" id="resultReason"></p>
+        <p style="font-size:.85rem;color:#94a3b8;margin-bottom:10px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;">Suggested Career Paths</p>
+        <ul class="career-list" id="careerList"></ul>
+        <div class="scores-summary" id="scoresSummary"></div>
+      </div>
+    </div>
+  </main>
+  <div class="toast" id="toast"></div>
+  <script>
+    const inputs = document.querySelectorAll('.mark-input');
+    const totalDisplay = document.getElementById('totalDisplay');
+    inputs.forEach(inp => {
+      inp.addEventListener('input', () => {
+        let v = parseInt(inp.value);
+        if (!isNaN(v)) {
+          if (v < 0)   inp.value = 0;
+          if (v > 100) inp.value = 100;
+        }
+        inp.classList.remove('error');
+        updateTotal();
+      });
+    });
+    function updateTotal() {
+      let sum = 0, filled = 0;
+      inputs.forEach(inp => {
+        const v = parseInt(inp.value);
+        if (!isNaN(v)) { sum += v; filled++; }
+      });
+      totalDisplay.textContent = filled > 0 ? `${sum} / 500` : '--- / 500';
+    }
+    function showToast(msg, type = 'success', duration = 3000) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.className = `toast ${type} show`;
+      setTimeout(() => t.classList.remove('show'), duration);
+    }
+    function getAIRecommendation(marks) {
+      const maths   = marks.find(m => m.subject === 'Maths')?.marks ?? 0;
+      const science = marks.find(m => m.subject === 'Science')?.marks ?? 0;
+      const social  = marks.find(m => m.subject === 'Social Science')?.marks ?? 0;
+      const english = marks.find(m => m.subject === 'English')?.marks ?? 0;
+      const tamil   = marks.find(m => m.subject === 'Tamil')?.marks ?? 0;
+      const scienceScore  = (maths + science) / 2;
+      const commerceScore = (maths + english) / 2;
+      const artsScore     = (social + tamil + english) / 3;
+      if (scienceScore >= 75 && scienceScore > commerceScore && scienceScore > artsScore) {
+        return {
+          stream: 'Science',
+          badgeClass: 'stream-science',
+          reason: `Your strong performance in Maths (${maths}) and Science (${science}) clearly indicates a natural aptitude for analytical and technical thinking. The Science stream will open doors to high-demand careers in engineering, medicine, and technology.`,
+          careers: ['Engineering', 'Medicine', 'Computer Science', 'Architecture', 'Pharmacy', 'Research']
+        };
+      } else if (commerceScore >= 65 && commerceScore >= artsScore) {
+        return {
+          stream: 'Commerce',
+          badgeClass: 'stream-commerce',
+          reason: `Your solid scores in Maths (${maths}) and English (${english}) show good analytical and communication skills suited for the business world. Commerce will prepare you for careers in finance, business management, and accounting.`,
+          careers: ['CA / Accountant', 'Business Management', 'Banking & Finance', 'Marketing', 'Economics', 'Law']
+        };
+      } else {
+        return {
+          stream: 'Arts / Humanities',
+          badgeClass: 'stream-arts',
+          reason: `Your marks reflect strengths in languages and social understanding — key skills for humanities. Arts stream provides a wide range of creative and professional paths, including government services, design, journalism, and education.`,
+          careers: ['Civil Services (IAS/IPS)', 'Journalism', 'Law', 'Design & Fine Arts', 'Psychology', 'Education / Teaching']
+        };
+      }
+    }
+    function handleSubmit() {
+      const name = document.getElementById('studentName').value.trim();
+      if (!name) {
+        showToast('⚠️  Please enter the student name.', 'error');
+        document.getElementById('studentName').focus();
+        return;
+      }
+      const results = [];
+      let allFilled = true;
+      inputs.forEach(inp => {
+        const v = parseInt(inp.value);
+        if (isNaN(v) || inp.value === '') {
+          allFilled = false;
+          inp.classList.add('error');
+        } else {
+          inp.classList.remove('error');
+          results.push({ subject: inp.dataset.subject, marks: v });
+        }
+      });
+      if (!allFilled) {
+        showToast('⚠️  Please fill all subject marks.', 'error');
+        return;
+      }
+      const total = results.reduce((a, b) => a + b.marks, 0);
+      const rec   = getAIRecommendation(results);
+      document.getElementById('resultStudentName').textContent = `Personalized guidance for ${name}`;
+      const badge = document.getElementById('streamBadge');
+      badge.textContent = `✅ ${rec.stream}`;
+      badge.className = `stream-badge ${rec.badgeClass}`;
+      document.getElementById('resultReason').textContent = rec.reason;
+      const careerList = document.getElementById('careerList');
+      careerList.innerHTML = rec.careers.map(c => `<li>🎯 ${c}</li>`).join('');
+      const scoresSummary = document.getElementById('scoresSummary');
+      scoresSummary.innerHTML = results.map(r => `
+        <div class="score-chip">
+          <span class="sub">${r.subject}</span>
+          <span class="val">${r.marks}</span>
+        </div>
+      `).join('') + `
+        <div class="score-chip" style="background:#fde5b4;border-color:#fac97a;">
+          <span class="sub">TOTAL</span>
+          <span class="val">${total}/500</span>
+        </div>
+      `;
+      const panel = document.getElementById('resultPanel');
+      panel.classList.add('show');
+      panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      logAppUsage({
+        page: '10th',
+        eventType: 'marks_submission',
+        studentName: name,
+        group: getPageGroup() || '10th',
+        total,
+        maxTotal: 500,
+        recommendation: rec.stream,
+        details: rec.reason,
+        payload: { marks: results }
+      });
+      showToast(`✅ Marks submitted! Total: ${total}/500 — ${rec.stream} stream recommended.`, 'success', 4000);
+    }
+  </script>
+  <script src="log-client.js"></script>
+</body>
+</html>

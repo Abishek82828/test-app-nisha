@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard</title>
+  <style>
+    body { margin:0; font-family: 'Poppins', sans-serif; background: #f3f4f6; color: #111827; }
+    .page { max-width: 1200px; margin: 0 auto; padding: 28px 18px 48px; }
+    h1 { font-size: clamp(2rem, 3vw, 2.8rem); margin-bottom: 8px; }
+    .notice { color: #475569; margin-bottom: 24px; }
+    .card { background:#fff; border-radius:20px; box-shadow:0 20px 48px rgba(15,23,42,.08); padding:24px; margin-bottom:24px; }
+    .form-row { display:flex; flex-wrap:wrap; gap:16px; align-items:center; }
+    .form-row input { flex:1 1 320px; border:1px solid #cbd5e1; border-radius:12px; padding:14px 16px; font-size:1rem; }
+    .form-row button { border:none; border-radius:12px; background:#3b82f6; color:#fff; padding:14px 22px; font-weight:700; cursor:pointer; transition:.2s; }
+    .form-row button:hover { background:#2563eb; }
+    .stats-grid { display:grid; gap:16px; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); margin-top:24px; }
+    .stat-card { background:#f8fafc; border:1px solid #e2e8f0; border-radius:16px; padding:18px; }
+    .stat-card h3 { margin:0 0 8px; font-size:1.05rem; }
+    .stat-card p { margin:0; color:#475569; font-size:.95rem; }
+    .logs-table { width:100%; border-collapse:collapse; margin-top:18px; }
+    .logs-table th, .logs-table td { padding: 12px 14px; border-bottom:1px solid #e2e8f0; text-align:left; vertical-align: top; }
+    .logs-table th { background:#f8fafc; font-weight:700; }
+    .logs-table tbody tr:hover { background:#f1f5f9; }
+    .tag { display:inline-flex; align-items:center; gap:8px; border-radius:999px; background:#eff6ff; color:#1d4ed8; padding:4px 10px; font-size:.88rem; }
+    .error { color:#c2410c; margin-top:12px; }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <h1>Admin Dashboard</h1>
+    <p class="notice">Enter the admin key to load the student logs and usage history. The backend stores every submission and login event in a local SQLite database.</p>
+
+    <div class="card">
+      <div class="form-row">
+        <input id="adminKey" type="password" placeholder="Admin key" />
+        <button id="loadLogsBtn">Load Logs</button>
+      </div>
+      <div id="adminError" class="error"></div>
+    </div>
+
+    <div class="card" id="summaryCard" style="display:none;">
+      <h2>Summary</h2>
+      <div class="stats-grid" id="summaryGrid"></div>
+    </div>
+
+    <div class="card" id="logsCard" style="display:none;">
+      <h2>Recent Usage Logs</h2>
+      <table class="logs-table">
+        <thead>
+          <tr><th>ID</th><th>When</th><th>Page</th><th>Event</th><th>User</th><th>Group</th><th>Total</th><th>Recommendation</th><th>Details</th></tr>
+        </thead>
+        <tbody id="logsBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <script>
+    const loadLogsBtn = document.getElementById('loadLogsBtn');
+    const adminKeyInput = document.getElementById('adminKey');
+    const adminError = document.getElementById('adminError');
+    const summaryCard = document.getElementById('summaryCard');
+    const summaryGrid = document.getElementById('summaryGrid');
+    const logsCard = document.getElementById('logsCard');
+    const logsBody = document.getElementById('logsBody');
+
+    loadLogsBtn.addEventListener('click', async () => {
+      const key = adminKeyInput.value.trim();
+      adminError.textContent = '';
+      if (!key) {
+        adminError.textContent = 'Please enter the admin key.';
+        return;
+      }
+
+      try {
+        const response = await fetch('/api/admin/logs', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ adminKey: key })
+        });
+        const result = await response.json();
+        if (!result.success) {
+          adminError.textContent = result.message || 'Failed to load logs.';
+          return;
+        }
+
+        summaryGrid.innerHTML = result.summary.map(item => `
+          <div class="stat-card">
+            <h3>${item.page || 'Unknown'} · ${item.eventType || 'event'}</h3>
+            <p>${item.count} records</p>
+          </div>
+        `).join('');
+
+        logsBody.innerHTML = result.logs.map(log => `
+          <tr>
+            <td>${log.id}</td>
+            <td>${new Date(log.createdAt).toLocaleString()}</td>
+            <td>${log.page || '—'}</td>
+            <td>${log.eventType || '—'}</td>
+            <td>${log.studentName || log.email || '—'}</td>
+            <td>${log.groupName || '—'}</td>
+            <td>${log.total != null ? log.total : '—'}/${log.maxTotal || '—'}</td>
+            <td>${log.recommendation || '—'}</td>
+            <td>${log.details || '—'}</td>
+          </tr>
+        `).join('');
+
+        summaryCard.style.display = 'block';
+        logsCard.style.display = 'block';
+      } catch (error) {
+        adminError.textContent = 'Unable to connect to the server. Please start the Node backend.';
+      }
+    });
+  </script>
+</body>
+</html>

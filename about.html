@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>About Us – mark based Career Guidance System</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  --blue-dark:#1e40af;
+  --blue-main:#3b82f6;
+  --blue-light:#60a5fa;
+  --blue-pale:#dbeafe;
+  --amber:#f59e0b;
+  --amber-light:#fde68a;
+  --deep:#0f172a;
+  --slate:#475569;
+  --white:#ffffff;
+}
+
+html{scroll-behavior:smooth}
+body{
+  font-family:'DM Sans',sans-serif;
+  background:#fafbff;
+  color:var(--deep);
+  line-height:1.6;
+  overflow-x:hidden;
+}
+
+/* ═══════════ NAVBAR ═══════════ */
+.navbar{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  background:rgba(255,255,255,0.92);
+  backdrop-filter:blur(12px);
+  box-shadow:0 2px 16px rgba(0,0,0,.06);
+  padding:0 36px;height:68px;
+  display:flex;align-items:center;justify-content:space-between;
+  animation:navSlide .6s ease both;
+}
+@keyframes navSlide{from{transform:translateY(-100%)}to{transform:translateY(0)}}
+.nav-brand{
+  display:flex;align-items:center;gap:12px;
+  font-family:'Playfair Display',serif;
+  font-size:1.3rem;font-weight:800;
+  color:var(--blue-dark);text-decoration:none;
+}
+.brand-icon{
+  width:44px;height:44px;
+  background:linear-gradient(135deg,var(--blue-main),var(--blue-light));
+  border-radius:12px;display:flex;align-items:center;justify-content:center;
+  font-size:22px;box-shadow:0 4px 16px rgba(59,130,246,.35);
+}
+.nav-links{
+  display:flex;gap:6px;list-style:none;
+}
+.nav-links a{
+  text-decoration:none;color:var(--slate);
+  font-weight:600;font-size:.92rem;
+  padding:8px 18px;border-radius:10px;
+  transition:background .2s,color .2s;
+}
+.nav-links a:hover{background:#f0f4ff;color:var(--blue-main)}
+.nav-links a.active{background:var(--blue-main);color:#fff}
+
+/* ═══════════ HERO ═══════════ */
+.hero{
+  padding:140px 40px 80px;
+  background:linear-gradient(135deg,#0f172a 0%,#1e293b 50%,#334155 100%);
+  position:relative;overflow:hidden;
+  text-align:center;
+}
+.hero::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse at 50% 30%,rgba(59,130,246,.15),transparent 70%);
+  pointer-events:none;
+}
+/* floating particles */
+.particle{
+  position:absolute;border-radius:50%;
+  background:rgba(147,197,253,.4);
+  animation:particleRise linear infinite;
+  pointer-events:none;
+}
+@keyframes particleRise{
+  0%{transform:translateY(100vh) rotate(0);opacity:0}
+  10%{opacity:.8}
+  90%{opacity:.6}
+  100%{transform:translateY(-10vh) rotate(720deg);opacity:0}
+}
+
+.hero-badge{
+  display:inline-block;
+  background:rgba(147,197,253,.15);
+  border:1px solid rgba(147,197,253,.3);
+  color:var(--blue-light);
+  font-size:.8rem;font-weight:700;
+  padding:7px 18px;border-radius:50px;
+  margin-bottom:20px;letter-spacing:.06em;
+  animation:fadeIn .8s ease .2s both;
+}
+.hero h1{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(2.2rem,6vw,4rem);
+  font-weight:800;color:#fff;
+  line-height:1.15;margin-bottom:18px;
+  animation:fadeIn .8s ease .3s both;
+}
+.hero h1 span{
+  background:linear-gradient(135deg,var(--amber),var(--amber-light));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;
+}
+.hero p{
+  font-size:1.15rem;color:rgba(255,255,255,.7);
+  max-width:720px;margin:0 auto 36px;
+  line-height:1.75;
+  animation:fadeIn .8s ease .4s both;
+}
+.hero-btns{
+  display:flex;gap:14px;justify-content:center;
+  flex-wrap:wrap;
+  animation:fadeIn .8s ease .5s both;
+}
+.btn{
+  padding:14px 32px;border-radius:12px;
+  font-family:'DM Sans',sans-serif;
+  font-size:1rem;font-weight:700;
+  text-decoration:none;border:none;cursor:pointer;
+  transition:transform .2s,box-shadow .2s,filter .2s;
+  display:inline-flex;align-items:center;gap:8px;
+}
+.btn-primary{
+  background:linear-gradient(135deg,var(--blue-main),var(--blue-dark));
+  color:#fff;box-shadow:0 6px 24px rgba(59,130,246,.4);
+}
+.btn-primary:hover{
+  transform:translateY(-3px);
+  box-shadow:0 10px 32px rgba(59,130,246,.5);
+  filter:brightness(1.08);
+}
+.btn-secondary{
+  background:#fff;color:var(--blue-dark);
+  border:2px solid rgba(255,255,255,.2);
+  box-shadow:0 4px 16px rgba(0,0,0,.1);
+}
+.btn-secondary:hover{
+  transform:translateY(-3px);
+  box-shadow:0 8px 24px rgba(0,0,0,.15);
+}
+
+@keyframes fadeIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+
+/* ═══════════ SECTION ═══════════ */
+.section{
+  padding:80px 40px;max-width:1200px;margin:0 auto;
+}
+.section-header{
+  text-align:center;margin-bottom:56px;
+}
+.section-badge{
+  display:inline-block;
+  background:linear-gradient(135deg,#fef3c7,#fde68a);
+  border:1px solid var(--amber-light);
+  color:#92400e;font-size:.78rem;font-weight:700;
+  padding:6px 16px;border-radius:50px;
+  margin-bottom:14px;letter-spacing:.06em;text-transform:uppercase;
+}
+.section-title{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(1.8rem,4vw,2.8rem);
+  font-weight:800;color:var(--deep);
+  line-height:1.2;margin-bottom:14px;
+}
+.section-desc{
+  font-size:1.05rem;color:var(--slate);
+  max-width:700px;margin:0 auto;line-height:1.7;
+}
+
+/* ═══════════ MISSION ═══════════ */
+.mission-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:28px;
+}
+.mission-card{
+  background:#fff;border-radius:20px;
+  padding:32px 28px;
+  box-shadow:0 8px 28px rgba(0,0,0,.06);
+  border:2px solid transparent;
+  transition:all .3s cubic-bezier(.34,1.56,.64,1);
+  position:relative;overflow:hidden;
+}
+.mission-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;
+  height:4px;
+  background:linear-gradient(90deg,var(--blue-main),var(--amber),var(--blue-main));
+  background-size:200% 100%;
+  animation:shimmer 3s linear infinite;
+}
+@keyframes shimmer{to{background-position:200% 0}}
+.mission-card:hover{
+  transform:translateY(-8px) scale(1.02);
+  box-shadow:0 20px 48px rgba(59,130,246,.15);
+  border-color:rgba(59,130,246,.2);
+}
+.mission-icon{
+  width:64px;height:64px;
+  background:linear-gradient(135deg,var(--blue-pale),#f0f9ff);
+  border-radius:16px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:28px;margin-bottom:20px;
+  box-shadow:0 4px 16px rgba(59,130,246,.15);
+}
+.mission-card h3{
+  font-family:'Playfair Display',serif;
+  font-size:1.4rem;font-weight:700;
+  color:var(--deep);margin-bottom:12px;
+}
+.mission-card p{color:var(--slate);line-height:1.65;}
+
+/* ═══════════ FEATURES ═══════════ */
+.features-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:22px;
+}
+.feature-box{
+  background:#fff;border-radius:18px;
+  padding:28px 24px;text-align:center;
+  box-shadow:0 6px 20px rgba(0,0,0,.05);
+  transition:transform .3s,box-shadow .3s;
+  border:1px solid #f0f4ff;
+}
+.feature-box:hover{
+  transform:translateY(-6px);
+  box-shadow:0 16px 40px rgba(59,130,246,.12);
+}
+.feature-icon{
+  font-size:48px;margin-bottom:16px;
+  display:block;
+  animation:iconBounce 2s ease-in-out infinite;
+}
+@keyframes iconBounce{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-8px)}
+}
+.feature-box h4{
+  font-size:1.1rem;font-weight:700;
+  color:var(--deep);margin-bottom:8px;
+}
+.feature-box p{font-size:.88rem;color:var(--slate);line-height:1.6;}
+
+/* ═══════════ STATS ═══════════ */
+.stats{
+  background:linear-gradient(135deg,var(--blue-dark),var(--blue-main));
+  padding:64px 40px;text-align:center;
+  position:relative;overflow:hidden;
+}
+.stats::before{
+  content:'';position:absolute;inset:0;
+  background:url('data:image/svg+xml;utf8,<svg width="60" height="60" xmlns="http://www.w3.org/2000/svg"><circle cx="30" cy="30" r="1.5" fill="rgba(255,255,255,.08)"/></svg>');
+  opacity:.4;
+}
+.stats-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:32px;max-width:1000px;margin:0 auto;
+  position:relative;z-index:1;
+}
+.stat-item{
+  animation:statIn .6s ease both;
+}
+.stat-item:nth-child(1){animation-delay:.1s}
+.stat-item:nth-child(2){animation-delay:.2s}
+.stat-item:nth-child(3){animation-delay:.3s}
+.stat-item:nth-child(4){animation-delay:.4s}
+@keyframes statIn{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:scale(1)}}
+.stat-num{
+  font-family:'Playfair Display',serif;
+  font-size:3rem;font-weight:800;
+  color:#fff;display:block;margin-bottom:6px;
+}
+.stat-label{
+  color:rgba(255,255,255,.75);
+  font-size:.95rem;font-weight:600;
+}
+
+/* ═══════════ APPROACH ═══════════ */
+.approach{background:#f8faff;}
+.timeline{
+  max-width:800px;margin:0 auto;position:relative;
+}
+.timeline::before{
+  content:'';position:absolute;
+  left:50%;top:0;bottom:0;width:2px;
+  background:linear-gradient(to bottom,transparent,var(--blue-light),transparent);
+  transform:translateX(-50%);
+}
+.timeline-item{
+  display:flex;gap:32px;margin-bottom:48px;
+  position:relative;
+}
+.timeline-item:nth-child(even){flex-direction:row-reverse;}
+.timeline-content{
+  flex:1;background:#fff;
+  padding:28px 24px;border-radius:16px;
+  box-shadow:0 6px 20px rgba(0,0,0,.06);
+  border:2px solid #f0f4ff;
+  animation:slideIn .6s ease both;
+}
+.timeline-item:nth-child(1) .timeline-content{animation-delay:.1s}
+.timeline-item:nth-child(2) .timeline-content{animation-delay:.2s}
+.timeline-item:nth-child(3) .timeline-content{animation-delay:.3s}
+.timeline-item:nth-child(4) .timeline-content{animation-delay:.4s}
+@keyframes slideIn{from{opacity:0;transform:translateX(-30px)}to{opacity:1;transform:translateX(0)}}
+.timeline-step{
+  font-family:'Playfair Display',serif;
+  font-size:1rem;font-weight:700;
+  color:var(--blue-main);margin-bottom:8px;
+  display:flex;align-items:center;gap:8px;
+}
+.step-num{
+  width:32px;height:32px;border-radius:50%;
+  background:linear-gradient(135deg,var(--blue-main),var(--blue-light));
+  color:#fff;display:flex;align-items:center;justify-content:center;
+  font-size:.85rem;box-shadow:0 4px 12px rgba(59,130,246,.3);
+}
+.timeline-content h4{
+  font-size:1.25rem;font-weight:700;
+  color:var(--deep);margin-bottom:10px;
+}
+.timeline-content p{color:var(--slate);line-height:1.65;}
+
+/* ═══════════ CTA ═══════════ */
+.cta{
+  padding:80px 40px;
+  background:linear-gradient(135deg,#fef3c7 0%,#fde68a 50%,#fcd34d 100%);
+  text-align:center;position:relative;overflow:hidden;
+}
+.cta::before{
+  content:'🎓';position:absolute;
+  font-size:200px;top:50%;left:10%;
+  transform:translateY(-50%);opacity:.08;
+}
+.cta::after{
+  content:'🚀';position:absolute;
+  font-size:180px;top:50%;right:10%;
+  transform:translateY(-50%);opacity:.08;
+}
+.cta-content{position:relative;z-index:1;max-width:700px;margin:0 auto;}
+.cta h2{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(1.8rem,4vw,2.8rem);
+  font-weight:800;color:#78350f;
+  margin-bottom:16px;line-height:1.2;
+}
+.cta p{
+  font-size:1.1rem;color:#92400e;
+  margin-bottom:32px;line-height:1.7;
+}
+.cta-btns{
+  display:flex;gap:14px;justify-content:center;flex-wrap:wrap;
+}
+.btn-cta{
+  background:#fff;color:var(--blue-dark);
+  box-shadow:0 6px 24px rgba(120,53,15,.25);
+}
+.btn-cta:hover{
+  transform:translateY(-3px);
+  box-shadow:0 10px 32px rgba(120,53,15,.35);
+}
+
+/* ═══════════ FOOTER ═══════════ */
+.footer{
+  background:var(--deep);color:rgba(255,255,255,.7);
+  padding:48px 40px 24px;text-align:center;
+}
+.footer-links{
+  display:flex;justify-content:center;
+  flex-wrap:wrap;gap:24px;margin-bottom:20px;
+}
+.footer-links a{
+  color:rgba(255,255,255,.7);
+  text-decoration:none;font-size:.9rem;
+  font-weight:500;transition:color .2s;
+}
+.footer-links a:hover{color:#fff}
+.footer p{font-size:.85rem;color:rgba(255,255,255,.5);}
+
+/* ═══════════ RESPONSIVE ═══════════ */
+@media(max-width:768px){
+  .navbar{padding:0 20px}
+  .nav-links{display:none}
+  .hero{padding:100px 20px 60px}
+  .section{padding:60px 20px}
+  .timeline::before{left:20px}
+  .timeline-item,.timeline-item:nth-child(even){flex-direction:column}
+  .stats{padding:48px 20px}
+}
+</style>
+</head>
+<body>
+
+<!-- particles in hero -->
+<script>
+for(let i=0;i<12;i++){
+  const p=document.createElement('div');
+  p.className='particle';
+  p.style.cssText=`
+    width:${4+Math.random()*8}px;
+    height:${4+Math.random()*8}px;
+    left:${Math.random()*100}%;
+    animation-duration:${8+Math.random()*12}s;
+    animation-delay:${Math.random()*8}s;
+  `;
+  document.body.appendChild(p);
+  setTimeout(()=>document.querySelector('.hero').appendChild(p),100);
+}
+</script>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <a href="indexmn.html" class="nav-brand">
+    <div class="brand-icon">🎓</div>
+    Mark Based Career Guidance
+  </a>
+  <ul class="nav-links">
+    <li><a href="indexmn.html">Home</a></li>
+    <li><a href="about.html" class="active">About</a></li>
+    <li><a href="indexmn.html">Get Started</a></li>
+    <li><a href="login.html">Login</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge">🚀 EMPOWERING STUDENTS SINCE 2024</div>
+  <h1>
+    Guiding Students Toward<br/>
+    <span>Brighter Futures</span>
+  </h1>
+  <p>
+    We believe every student deserves personalized, AI-powered guidance to discover their ideal career path. 
+    Our mission is to bridge the gap between academic performance and real-world opportunities.
+  </p>
+  <div class="hero-btns">
+    <a href="indexmn.html" class="btn btn-primary">Start Your Journey →</a>
+    <a href="#mission" class="btn btn-secondary">Learn More ↓</a>
+  </div>
+</section>
+
+<!-- MISSION -->
+<section class="section" id="mission">
+  <div class="section-header">
+    <div class="section-badge">Our Mission</div>
+    <h2 class="section-title">Why We Exist</h2>
+    <p class="section-desc">
+      We're on a mission to democratize career guidance and make world-class mentorship 
+      accessible to every student, regardless of their background.
+    </p>
+  </div>
+  <div class="mission-grid">
+    <div class="mission-card">
+      <div class="mission-icon">🎯</div>
+      <h3>Personalized Guidance</h3>
+      <p>
+        Every student is unique. Our AI analyzes individual strengths, interests, and 
+        performance to recommend the most suitable career paths and colleges.
+      </p>
+    </div>
+    <div class="mission-card">
+      <div class="mission-icon">🤖</div>
+      <h3>AI-Powered Insights</h3>
+      <p>
+        Leveraging cutting-edge machine learning algorithms, we provide data-driven 
+        recommendations that adapt to evolving job markets and educational trends.
+      </p>
+    </div>
+    <div class="mission-card">
+      <div class="mission-icon">🌍</div>
+      <h3>Accessible to All</h3>
+      <p>
+        We believe quality career guidance shouldn't be a privilege. Our platform is 
+        free, easy to use, and designed to reach students in every corner of the country.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="section">
+  <div class="section-header">
+    <div class="section-badge">What We Offer</div>
+    <h2 class="section-title">Features That Set Us Apart</h2>
+  </div>
+  <div class="features-grid">
+    <div class="feature-box">
+      <span class="feature-icon">📊</span>
+      <h4>Marks Analysis</h4>
+      <p>Enter your 10th or 12th marks and get instant stream recommendations based on your strengths.</p>
+    </div>
+    <div class="feature-box">
+      <span class="feature-icon">🏛️</span>
+      <h4>Top College Suggestions</h4>
+      <p>Discover the best colleges for your chosen stream, ranked by quality, placement, and reputation.</p>
+    </div>
+    <div class="feature-box">
+      <span class="feature-icon">🔮</span>
+      <h4>Career Path Mapping</h4>
+      <p>Explore detailed career paths — from Engineering to Arts, Commerce to Medicine.</p>
+    </div>
+    <div class="feature-box">
+      <span class="feature-icon">📚</span>
+      <h4>Subject-Wise Insights</h4>
+      <p>Understand which subjects open which doors, and how to maximize your potential.</p>
+    </div>
+    <div class="feature-box">
+      <span class="feature-icon">💡</span>
+      <h4>Real-Time Updates</h4>
+      <p>Our database is constantly updated with the latest exam patterns, cutoffs, and opportunities.</p>
+    </div>
+    <div class="feature-box">
+      <span class="feature-icon">🎓</span>
+      <h4>Exam Prep Resources</h4>
+      <p>Get guidance on JEE, NEET, CLAT, CA, and other competitive exams relevant to your path.</p>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="stats">
+  <div class="stats-grid">
+    <div class="stat-item">
+      <span class="stat-num">10,000+</span>
+      <span class="stat-label">Students Guided</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">500+</span>
+      <span class="stat-label">Colleges Listed</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">50+</span>
+      <span class="stat-label">Career Paths</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">98%</span>
+      <span class="stat-label">Success Rate</span>
+    </div>
+  </div>
+</section>
+
+<!-- APPROACH -->
+<section class="section approach">
+  <div class="section-header">
+    <div class="section-badge">How It Works</div>
+    <h2 class="section-title">Our Simple 4-Step Process</h2>
+  </div>
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="timeline-content">
+        <div class="timeline-step">
+          <span class="step-num">1</span>
+          Enter Your Marks
+        </div>
+        <h4>Share Your Academic Performance</h4>
+        <p>
+          Enter your 10th or 12th marks across all subjects. Our system accepts 
+          various boards — CBSE, State Boards, ICSE, and more.
+        </p>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-content">
+        <div class="timeline-step">
+          <span class="step-num">2</span>
+          AI Analysis
+        </div>
+        <h4>Intelligent Stream Recommendation</h4>
+        <p>
+          Our engine analyzes your performance patterns, identifies your strengths, 
+          and matches you with the most suitable academic streams.
+        </p>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-content">
+        <div class="timeline-step">
+          <span class="step-num">3</span>
+          Career Path Discovery
+        </div>
+        <h4>Explore Your Options</h4>
+        <p>
+          Receive detailed career paths tailored to your stream — complete with salary 
+          expectations, required qualifications, and growth opportunities.
+        </p>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-content">
+        <div class="timeline-step">
+          <span class="step-num">4</span>
+          College Recommendations
+        </div>
+        <h4>Find Your Perfect Fit</h4>
+        <p>
+          Get a curated list of top colleges, ranked by academic excellence, placements, 
+          infrastructure, and affordability — all matched to your chosen path.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+  <div class="cta-content">
+    <h2>Ready to Discover Your Path?</h2>
+    <p>
+      Join thousands of students who have already found their direction. 
+      Start your career guidance journey today — completely free.
+    </p>
+    <div class="cta-btns">
+      <a href="indexmn.html" class="btn btn-primary">Get Started Now →</a>
+      <a href="indexmn.html" class="btn btn-cta">Sign Up Free</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-links">
+    <a href="indexmn.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="indexmn.html">Career Test</a>
+    <a href="login.html">Login</a>
+    <a href="#">Privacy Policy</a>
+    <a href="#">Terms of Service</a>
+  </div>
+  <p>© 2026 Mark based Career Guidance System. Empowering every student's future.</p>
+</footer>
+</body>
+</html>

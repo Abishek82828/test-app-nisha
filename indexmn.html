@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Mark Based Career Guidance System</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --yellow-light: #fffbea;
+      --yellow-mid:   #fff3b0;
+      --yellow-warm:  #fde68a;
+      --blue-main:    #3b82f6;
+      --blue-dark:    #1e40af;
+      --teal:         #0d9488;
+      --card-bg:      #ffffffcc;
+      --shadow:       0 8px 32px rgba(59,130,246,0.13);
+    }
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #fffbea 0%, #fff8d6 40%, #fef9e7 70%, #fffde7 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+    body::before, body::after {
+      content: '';
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: .35;
+      pointer-events: none;
+      z-index: 0;
+    }
+    body::before {
+      width: 520px; height: 520px;
+      background: radial-gradient(circle, #fde68a, #fbcf5f);
+      top: -120px; left: -120px;
+      animation: blobFloat 8s ease-in-out infinite alternate;
+    }
+    body::after {
+      width: 420px; height: 420px;
+      background: radial-gradient(circle, #bfdbfe, #93c5fd);
+      bottom: -100px; right: -100px;
+      animation: blobFloat 10s ease-in-out infinite alternate-reverse;
+    }
+    @keyframes blobFloat {
+      0%   { transform: translate(0,0) scale(1); }
+      100% { transform: translate(40px, 30px) scale(1.08); }
+    }
+    .sparkle {
+      position: fixed;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 0;
+      animation: sparkleDrift linear infinite;
+      opacity: 0.5;
+    }
+    @keyframes sparkleDrift {
+      0%   { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+      10%  { opacity: .6; }
+      90%  { opacity: .6; }
+      100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+    }
+    .page {
+      position: relative;
+      z-index: 1;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 48px 24px 64px;
+    }
+    .header {
+      text-align: center;
+      margin-bottom: 48px;
+      animation: slideDown .8s cubic-bezier(.34,1.56,.64,1) both;
+    }
+    @keyframes slideDown {
+      from { opacity:0; transform: translateY(-40px); }
+      to   { opacity:1; transform: translateY(0); }
+    }
+    .logo-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 10px;
+    }
+    .logo-icon {
+      width: 64px; height: 64px;
+      background: linear-gradient(135deg, #fbbf24, #f59e0b);
+      border-radius: 18px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 32px;
+      box-shadow: 0 4px 18px #fbbf2455;
+      animation: iconPulse 3s ease-in-out infinite;
+      flex-shrink: 0;
+    }
+    @keyframes iconPulse {
+      0%,100% { box-shadow: 0 4px 18px #fbbf2455; transform: scale(1); }
+      50%      { box-shadow: 0 8px 32px #fbbf2499; transform: scale(1.07); }
+    }
+    .header h1 {
+      font-family: 'Nunito', sans-serif;
+      font-size: clamp(1.6rem, 4vw, 2.6rem);
+      font-weight: 900;
+      background: linear-gradient(135deg, #1e40af, #3b82f6, #0d9488);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      letter-spacing: -.5px;
+    }
+    .header p {
+      font-size: clamp(.95rem, 2vw, 1.12rem);
+      color: #475569;
+      margin-top: 6px;
+    }
+    .header p strong { color: #1e40af; }
+    .cards-row {
+      display: flex;
+      align-items: stretch;
+      justify-content: center;
+      gap: 0;
+    }
+    .or-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 12px;
+      flex-shrink: 0;
+      animation: fadeIn 1.2s ease both;
+    }
+    .or-divider span {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 46px; height: 46px;
+      border-radius: 50%;
+      background: var(--yellow-mid);
+      border: 2px solid var(--yellow-warm);
+      color: #b45309;
+      font-size: 1rem;
+      font-weight: 800;
+      font-family: 'Nunito', sans-serif;
+      box-shadow: 0 2px 12px #fde68a88;
+    }
+    .card {
+      background: var(--card-bg);
+      border-radius: 28px;
+      padding: 32px 28px 28px;
+      flex: 1;
+      max-width: 440px;
+      box-shadow: var(--shadow), 0 2px 0 #fde68a inset;
+      border: 2px solid #fde68a88;
+      backdrop-filter: blur(12px);
+      position: relative;
+      overflow: hidden;
+      transition: transform .3s cubic-bezier(.34,1.56,.64,1), box-shadow .3s ease;
+      animation: cardRise .9s cubic-bezier(.34,1.56,.64,1) both;
+    }
+    .card:nth-child(1) { animation-delay: .15s; }
+    .card:nth-child(3) { animation-delay: .3s; }
+    @keyframes cardRise {
+      from { opacity:0; transform: translateY(50px) scale(.95); }
+      to   { opacity:1; transform: translateY(0) scale(1); }
+    }
+    .card:hover {
+      transform: translateY(-8px) scale(1.02);
+      box-shadow: 0 20px 56px rgba(59,130,246,0.18), 0 2px 0 #fde68a inset;
+    }
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--blue-main), var(--teal), var(--blue-main));
+      background-size: 200% 100%;
+      animation: shimmer 3s linear infinite;
+    }
+    @keyframes shimmer {
+      0%   { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+    .card-label {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+    .badge {
+      padding: 7px 16px;
+      border-radius: 10px;
+      font-family: 'Nunito', sans-serif;
+      font-size: .82rem;
+      font-weight: 800;
+      color: #fff;
+      letter-spacing: .3px;
+      border: none;
+      transition: transform .2s cubic-bezier(.34,1.56,.64,1), box-shadow .2s ease, filter .2s ease;
+      box-shadow: 0 2px 8px rgba(0,0,0,.15);
+      position: relative;
+      overflow: hidden;
+    }
+    .badge::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255,255,255,.2) 0%, transparent 60%);
+    }
+    .badge:hover {
+      transform: translateY(-3px) scale(1.07);
+      box-shadow: 0 6px 18px rgba(0,0,0,.22);
+      filter: brightness(1.1);
+    }
+    .badge.science     { background: linear-gradient(135deg, #ef4444, #dc2626); }
+    .badge.computer    { background: linear-gradient(135deg, #6366f1, #4338ca); }
+    .badge.commerce    { background: linear-gradient(135deg, #22c55e, #16a34a); }
+    .badge.arts        { background: linear-gradient(135deg, #f97316, #ea580c); }
+    .badge.engineering { background: linear-gradient(135deg, #ef4444, #dc2626); }
+    .badge.medical     { background: linear-gradient(135deg, #0d9488, #0f766e); }
+    .badge.architect   { background: linear-gradient(135deg, #3b82f6, #1d4ed8); }
+    .student-wrap {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      margin-bottom: 20px;
+    }
+    .student-emoji {
+      font-size: 72px;
+      line-height: 1;
+      filter: drop-shadow(0 4px 12px rgba(0,0,0,.12));
+      animation: studentBob 4s ease-in-out infinite;
+      flex-shrink: 0;
+    }
+    @keyframes studentBob {
+      0%,100% { transform: translateY(0); }
+      50%      { transform: translateY(-8px); }
+    }
+    .card:nth-child(3) .student-emoji { animation-delay: -2s; }
+    .student-info h2 {
+      font-family: 'Nunito', sans-serif;
+      font-size: clamp(1.3rem, 3vw, 1.7rem);
+      font-weight: 900;
+      color: #1e293b;
+      margin-bottom: 12px;
+    }
+    .cta-btn {
+      display: block;
+      width: 100%;
+      padding: 14px 0;
+      background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+      color: #fff;
+      font-family: 'Nunito', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 800;
+      border: none;
+      border-radius: 14px;
+      cursor: pointer;
+      letter-spacing: .3px;
+      box-shadow: 0 4px 16px #3b82f655;
+      transition: transform .2s ease, box-shadow .2s ease, filter .2s ease;
+      position: relative;
+      overflow: hidden;
+      text-decoration: none;
+      text-align: center;
+    }
+    .site-nav {
+      position: fixed;
+      top: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      justify-content: center;
+      z-index: 20;
+      background: rgba(255,255,255,0.92);
+      border: 1px solid rgba(203,213,225,0.45);
+      border-radius: 999px;
+      padding: 10px 16px;
+      box-shadow: 0 12px 24px rgba(15,23,42,0.12);
+    }
+    .site-nav a {
+      color: #1f2937;
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 700;
+      transition: color 0.2s ease, transform 0.2s ease;
+    }
+    .site-nav a:hover {
+      color: #2563eb;
+      transform: translateY(-1px);
+    }
+    .cta-btn::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255,255,255,.18) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    .cta-btn:hover {
+      transform: translateY(-2px) scale(1.03);
+      box-shadow: 0 8px 28px #3b82f666;
+      filter: brightness(1.08);
+    }
+    .cta-btn:active { transform: scale(.97); }
+    .features {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 16px;
+      margin-top: 44px;
+      animation: fadeIn 1.4s ease both;
+      animation-delay: .5s;
+    }
+    @keyframes fadeIn {
+      from { opacity:0; transform: translateY(20px); }
+      to   { opacity:1; transform: translateY(0); }
+    }
+    .feature-chip {
+      background: #ffffffcc;
+      border: 1.5px solid #fde68a;
+      border-radius: 50px;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: .88rem;
+      font-weight: 600;
+      color: #374151;
+      box-shadow: 0 2px 12px #fde68a44;
+      backdrop-filter: blur(8px);
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+    .feature-chip:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 20px #fde68a88;
+    }
+    .feature-chip .icon { font-size: 1.1rem; }
+    .footer {
+      text-align: center;
+      margin-top: 36px;
+      font-size: .8rem;
+      color: #94a3b8;
+      animation: fadeIn 1.6s ease both;
+      animation-delay: .8s;
+    }
+    @media (max-width: 760px) {
+      .cards-row { flex-direction: column; align-items: center; }
+      .card { max-width: 100%; width: 100%; }
+      .or-divider { padding: 10px 0; }
+      .student-emoji { font-size: 56px; }
+    }
+    @media (max-width: 480px) {
+      .page { padding: 28px 14px 48px; }
+      .header h1 { font-size: 1.4rem; }
+      .badge { font-size: .75rem; padding: 6px 12px; }
+      .cta-btn { font-size: .95rem; padding: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="site-nav">
+    <a href="indexmn.html">Home</a>
+    <a href="10th.html">10th</a>
+    <a href="12th.html">12th</a>
+    <a href="group.html">Groups</a>
+    <a href="about.html">About</a>
+    <a href="contect.html">Contact</a>
+    <a href="login.html">Login</a>
+  </nav>
+  <script>
+    const colors = ['#fbbf24','#3b82f6','#22c55e','#f97316','#0d9488'];
+    for(let i=0;i<18;i++){
+      const s=document.createElement('div');
+      s.className='sparkle';
+      s.style.cssText=`left:${Math.random()*100}%;background:${colors[i%colors.length]};width:${4+Math.random()*7}px;height:${4+Math.random()*7}px;animation-duration:${6+Math.random()*10}s;animation-delay:${Math.random()*10}s;`;
+      document.body.appendChild(s);
+    }
+  </script>
+  <div class="page">
+    <header class="header">
+      <div class="logo-wrap">
+        <div class="logo-icon">🎓</div>
+        <h1>Mark Based Career Guidance System</h1>
+      </div>
+      <p><strong>Welcome!</strong> Please choose your <strong>current level:</strong></p>
+    </header>
+    <div class="cards-row">
+      <div class="card">
+        <div class="card-label">
+          <span class="badge computer">Computer</span>
+          <span class="badge science">Science</span>
+          <span class="badge commerce">Commerce</span>
+          <span class="badge arts">Arts</span>
+        </div>
+        <div class="student-wrap">
+          <div class="student-emoji">🧑‍🎓</div>
+          <div class="student-info">
+            <h2>10th Student</h2>
+            <a href="10th.html" class="cta-btn">10th Student </a>
+          </div>
+        </div>
+      </div>
+      <div class="or-divider"><span>OR</span></div>
+      <div class="card">
+        <div class="card-label">
+          <span class="badge engineering">Engineering</span>
+          <span class="badge medical">Medical</span>
+          <span class="badge architect">Architect</span>
+          <span class="badge arts">Arts</span>
+        </div>
+        <div class="student-wrap">
+          <div class="student-emoji">👨‍🎓</div>
+          <div class="student-info">
+            <h2>12th Student</h2>
+            <a href="12th.html" class="cta-btn">12th Student</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="features">
+      <div class="feature-chip"><span class="icon">🤖</span> AI-Powered Recommendations</div>
+      <div class="feature-chip"><span class="icon">🎯</span> Personalized Career Paths</div>
+      <div class="feature-chip"><span class="icon">📊</span> Stream Analysis</div>
+      <div class="feature-chip"><span class="icon">🚀</span> Future-Ready Guidance</div>
+    </div>
+    <div class="footer">© 2026 Career Guidance System &nbsp;•&nbsp; Empowering every student's future</div>
+  </div>
+</body>
+</html>

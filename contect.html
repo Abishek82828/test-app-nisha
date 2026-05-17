@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact – mr_ray_r1</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --card: #111118;
+    --border: #1e1e2e;
+    --text: #f0f0f5;
+    --muted: #7a7a9a;
+    --accent: #6c63ff;
+    --glow: rgba(108,99,255,0.25);
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+    overflow-x: hidden;
+  }
+  .site-nav {
+    position: fixed;
+    top: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    justify-content: center;
+    z-index: 10;
+    background: rgba(17,17,24,0.92);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 999px;
+    padding: 10px 16px;
+    box-shadow: 0 12px 40px rgba(0,0,0,0.18);
+  }
+  .site-nav a {
+    color: #f0f0f5;
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: color 0.2s ease, transform 0.2s ease;
+  }
+  .site-nav a:hover {
+    color: #ffffff;
+    transform: translateY(-1px);
+  }
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 40% at 20% 20%, rgba(108,99,255,0.12) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 50% at 80% 80%, rgba(255,99,180,0.08) 0%, transparent 60%);
+    pointer-events: none;
+    z-index: 0;
+  }
+  .wrapper {
+    position: relative;
+    z-index: 1;
+    max-width: 520px;
+    width: 100%;
+  }
+  .header {
+    text-align: center;
+    margin-bottom: 48px;
+    animation: fadeDown 0.7s ease both;
+  }
+  .avatar {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #6c63ff, #ff63b0);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Syne', sans-serif;
+    font-size: 28px;
+    font-weight: 800;
+    margin: 0 auto 16px;
+    box-shadow: 0 0 32px var(--glow);
+    letter-spacing: -1px;
+  }
+  h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(26px, 6vw, 36px);
+    font-weight: 800;
+    letter-spacing: -1px;
+    background: linear-gradient(135deg, #fff 40%, #6c63ff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .tagline {
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 300;
+    margin-top: 6px;
+    letter-spacing: 0.5px;
+  }
+  .grid {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 18px 22px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    text-decoration: none;
+    color: var(--text);
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    animation: fadeUp 0.6s ease both;
+    position: relative;
+    overflow: hidden;
+  }
+  .card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, var(--card-accent, transparent) 0%, transparent 60%);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+    border-color: var(--card-color, var(--accent));
+  }
+  .card:hover::before { opacity: 1; }
+  .card:nth-child(1) { animation-delay: 0.1s; --card-color: #E1306C; --card-accent: rgba(225,48,108,0.08); }
+  .card:nth-child(2) { animation-delay: 0.2s; --card-color: #25D366; --card-accent: rgba(37,211,102,0.08); }
+  .card:nth-child(3) { animation-delay: 0.3s; --card-color: #0A66C2; --card-accent: rgba(10,102,194,0.08); }
+  .card:nth-child(4) { animation-delay: 0.4s; --card-color: #1DA1F2; --card-accent: rgba(29,161,242,0.08); }
+  .card:nth-child(5) { animation-delay: 0.5s; --card-color: #1877F2; --card-accent: rgba(24,119,242,0.08); }
+  .icon-wrap {
+    width: 46px;
+    height: 46px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 22px;
+  }
+  .ig   { background: linear-gradient(135deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); }
+  .wa   { background: #128c7e; }
+  .li   { background: #0A66C2; }
+  .tw   { background: #000; }
+  .fb   { background: #1877F2; }
+  .card-info { flex: 1; }
+  .platform {
+    font-family: 'Syne', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+  }
+  .handle {
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 2px;
+  }
+  .arrow {
+    color: var(--muted);
+    font-size: 18px;
+    transition: transform 0.2s, color 0.2s;
+  }
+  .card:hover .arrow {
+    transform: translateX(4px);
+    color: var(--card-color, var(--accent));
+  }
+  .footer {
+    text-align: center;
+    margin-top: 40px;
+    color: var(--muted);
+    font-size: 12px;
+    animation: fadeUp 0.6s 0.6s ease both;
+    letter-spacing: 0.5px;
+  }
+  .footer span {
+    color: #6c63ff;
+  }
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .section-label {
+    text-transform: uppercase;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--muted);
+    margin: 8px 4px 2px;
+    font-weight: 500;
+    animation: fadeUp 0.5s 0.08s ease both;
+  }
+  .about-box {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 26px 24px;
+    margin-bottom: 28px;
+    animation: fadeUp 0.6s 0.05s ease both;
+    position: relative;
+    overflow: hidden;
+  }
+  .about-box::after {
+    content: '';
+    position: absolute;
+    top: -30px; right: -30px;
+    width: 120px; height: 120px;
+    background: radial-gradient(circle, rgba(108,99,255,0.15), transparent 70%);
+    pointer-events: none;
+  }
+  .about-bio {
+    font-size: 14px;
+    line-height: 1.75;
+    color: #c8c8dc;
+    margin-bottom: 20px;
+  }
+  .about-bio strong {
+    color: #fff;
+    font-weight: 600;
+  }
+  .stats {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+  }
+  .stat {
+    flex: 1;
+    min-width: 80px;
+    background: rgba(108,99,255,0.08);
+    border: 1px solid rgba(108,99,255,0.2);
+    border-radius: 12px;
+    padding: 12px 10px;
+    text-align: center;
+  }
+  .stat-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 20px;
+    font-weight: 800;
+    background: linear-gradient(135deg, #fff, #6c63ff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .stat-label {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 3px;
+    letter-spacing: 0.3px;
+  }
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .tag {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 5px 13px;
+    font-size: 12px;
+    color: #c8c8dc;
+    letter-spacing: 0.2px;
+    transition: background 0.2s, border-color 0.2s, color 0.2s;
+    cursor: default;
+  }
+  .tag:hover {
+    background: rgba(108,99,255,0.15);
+    border-color: rgba(108,99,255,0.5);
+    color: #fff;
+  }
+  .availability {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background: rgba(37,211,102,0.08);
+    border: 1px solid rgba(37,211,102,0.25);
+    border-radius: 20px;
+    padding: 6px 14px;
+    font-size: 12px;
+    color: #25D366;
+    margin-bottom: 16px;
+    font-weight: 500;
+  }
+  .dot {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: #25D366;
+    animation: pulse 1.8s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50%       { opacity: 0.4; transform: scale(0.7); }
+  }
+  .career-box {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 26px 24px;
+    margin-bottom: 28px;
+    animation: fadeUp 0.6s 0.1s ease both;
+    position: relative;
+    overflow: hidden;
+  }
+  .career-box::after {
+    content: '';
+    position: absolute;
+    bottom: -40px; left: -40px;
+    width: 160px; height: 160px;
+    background: radial-gradient(circle, rgba(255,180,0,0.08), transparent 70%);
+    pointer-events: none;
+  }
+
+  .career-quote {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(16px, 4vw, 20px);
+    font-weight: 800;
+    background: linear-gradient(135deg, #ffd700, #ff9f43);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 10px;
+    line-height: 1.3;
+  }
+
+  .career-text {
+    font-size: 13.5px;
+    color: #c8c8dc;
+    line-height: 1.7;
+    margin-bottom: 20px;
+  }
+
+  .career-text strong { color: #fff; }
+
+  /* Two track cards */
+  .career-track {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+
+  .track-card {
+    border-radius: 14px;
+    padding: 16px 14px;
+    border: 1px solid transparent;
+  }
+
+  .track-card.high {
+    background: rgba(108,99,255,0.08);
+    border-color: rgba(108,99,255,0.2);
+  }
+  .track-card.avg {
+    background: rgba(255,159,67,0.08);
+    border-color: rgba(255,159,67,0.2);
+  }
+  .track-icon {
+    font-size: 22px;
+    margin-bottom: 6px;
+  }
+  .track-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 10px;
+    letter-spacing: -0.2px;
+  }
+  .track-list {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .track-list span {
+    font-size: 11.5px;
+    color: #a0a0c0;
+    padding: 3px 8px;
+    background: rgba(255,255,255,0.04);
+    border-radius: 6px;
+    line-height: 1.4;
+  }
+  .success-factors {
+    background: rgba(37,211,102,0.05);
+    border: 1px solid rgba(37,211,102,0.15);
+    border-radius: 14px;
+    padding: 16px;
+    margin-bottom: 18px;
+  }
+
+  .factor-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 12px;
+  }
+
+  .factors-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .factor {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 12.5px;
+    color: #c8c8dc;
+    background: rgba(255,255,255,0.04);
+    border-radius: 8px;
+    padding: 8px 10px;
+  }
+  .factor span { font-size: 15px; }
+  .career-footer-text {
+    font-size: 13.5px;
+    color: #c8c8dc;
+    line-height: 1.7;
+    text-align: center;
+    padding: 0 4px;
+  }
+  .career-footer-text strong { color: #ffd700; }
+</style>
+</head>
+<body>
+  <nav class="site-nav">
+    <a href="indexmn.html">Home</a>
+    <a href="10th.html">10th</a>
+    <a href="12th.html">12th</a>
+    <a href="group.html">Groups</a>
+    <a href="about.html">About</a>
+    <a href="login.html">Login</a>
+  </nav>
+<div class="wrapper">
+  <div class="header">
+    <div class="avatar">RR</div>
+    <h1>mr_ray_r1</h1>
+    <p class="tagline">Connect with me across platforms</p>
+  </div>
+  <p class="section-label" style="margin-top:28px;"></p>
+  <div class="about-box">
+    <div class="career-quote">"Your marks do not decide your entire future."</div>
+    <p class="career-text">
+      But they <strong>can help you choose a career path</strong> that matches your strengths and interests.
+    </p>
+    <div class="career-track">
+      <div class="track-card high">
+        <div class="track-icon">🏆</div>
+        <div class="track-title">High Marks</div>
+        <div class="track-list">
+          <span>Engineering</span>
+          <span>Medicine</span>
+          <span>Data Science</span>
+          <span>Law</span>
+          <span>Management</span>
+        </div>
+      </div>
+      <div class="track-card avg">
+        <div class="track-icon">⚡</div>
+        <div class="track-title">Average Marks</div>
+        <div class="track-list">
+          <span>Skill Courses</span>
+          <span>Diploma Programs</span>
+          <span>Govt. Exams</span>
+          <span>Digital Marketing</span>
+          <span>Design & Animation</span>
+          <span>Cloud Computing</span>
+          <span>Entrepreneurship</span>
+        </div>
+      </div>
+    </div>
+    <div class="success-factors">
+      <div class="factor-title">🌟 Key Factors for Career Success</div>
+      <div class="factors-grid">
+        <div class="factor"><span>💡</span> Interest</div>
+        <div class="factor"><span>🔥</span> Dedication</div>
+        <div class="factor"><span>🗣️</span> Communication</div>
+        <div class="factor"><span>📚</span> Continuous Learning</div>
+      </div>
+    </div>
+    <p class="career-footer-text">
+      By improving skills and gaining <strong>practical knowledge</strong>, every student can achieve a <strong>successful and stable career</strong>. 🚀
+    </p>
+  </div>
+  <p class="section-label">📲 Social & Messaging</p>
+  <div class="grid">
+    <a class="card" href="https://example.com" target="_blank" rel="noopener">
+      <div class="icon-wrap ig">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="white">
+          <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/>
+        </svg>
+      </div>
+      <div class="card-info">
+        <div class="platform">Instagram</div>
+        <div class="handle">placeholder</div>
+      </div>
+      <span class="arrow">→</span>
+    </a>
+    <a class="card" href="https://example.com" target="_blank" rel="noopener">
+      <div class="icon-wrap wa">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="white">
+          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+        </svg>
+      </div>
+      <div class="card-info">
+        <div class="platform">WhatsApp</div>
+        <div class="handle">placeholder</div>
+      </div>
+      <span class="arrow">→</span>
+    </a>
+    <a class="card" href="https://example.com" target="_blank" rel="noopener">
+      <div class="icon-wrap li">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="white">
+          <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+        </svg>
+      </div>
+      <div class="card-info">
+        <div class="platform">LinkedIn</div>
+        <div class="handle">placeholder</div>
+      </div>
+      <span class="arrow">→</span>
+    </a>
+    <a class="card" href="https://example.com" target="_blank" rel="noopener">
+      <div class="icon-wrap tw">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="white">
+          <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.766l7.651-8.766L2.25 2.25h6.961l4.259 5.632zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+        </svg>
+      </div>
+      <div class="card-info">
+        <div class="platform">Twitter / X</div>
+        <div class="handle">placeholder</div>
+      </div>
+      <span class="arrow">→</span>
+    </a>
+    <a class="card" href="https://example.com" target="_blank" rel="noopener">
+      <div class="icon-wrap fb">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="white">
+          <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+        </svg>
+      </div>
+      <div class="card-info">
+        <div class="platform">Facebook</div>
+        <div class="handle">placeholder</div>
+      </div>
+      <span class="arrow">→</span>
+    </a>
+  </div>
+  <!-- About Me Section (replaced Career Guidance) -->
+  <p class="section-label" style="margin-top:28px;">👤 About Me</p>
+  <div class="about-box">
+    <div class="availability">
+      <span class="dot"></span> Open to Collaborate
+    </div>
+    <p class="about-bio">
+      Hey! I'm <strong>Ray</strong> — a passionate <strong>developer, researcher & tech enthusiast</strong> who loves building smart systems that solve real-world problems. 🚀<br><br>
+      I work on projects ranging from <strong>machine learning & AI</strong> to <strong>biometric systems</strong> and <strong>web development</strong>. Currently exploring the intersection of <strong>healthcare + technology</strong> — from fingerprint-based disease prediction to intelligent student guidance systems.<br><br>
+      Always learning. Always building. Let's connect and create something awesome! 💡
+    </p>
+    <div class="stats">
+      <div class="stat">
+        <div class="stat-num">10+</div>
+        <div class="stat-label">Projects</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">3+</div>
+        <div class="stat-label">Years Exp.</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">5+</div>
+        <div class="stat-label">Publications</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">∞</div>
+        <div class="stat-label">Curiosity</div>
+      </div>
+    </div>
+    <div class="tags">
+      <span class="tag">🤖 Machine Learning</span>
+      <span class="tag">🧬 Biometrics</span>
+      <span class="tag">🌐 Web Dev</span>
+      <span class="tag">📊 Data Science</span>
+      <span class="tag">🔐 AI & Security</span>
+      <span class="tag">📱 Mobile Apps</span>
+      <span class="tag">☁️ Cloud</span>
+      <span class="tag">🎯 Research</span>
+    </div>
+  </div>
+  <div class="footer">
+    Crafted with <span>♥</span> · All links open in new tab
+  </div>
+</div>
+</body>
+</html>

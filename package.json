@@ -1,0 +1,13 @@
+{
+  "name": "aforse-career-guidance",
+  "version": "1.0.0",
+  "description": "Career guidance app with Node backend, SQLite logging, and admin dashboard",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.4",
+    "sql.js": "^1.8.0"
+  }
+}

@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Choose Your 12th Group</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Poppins', sans-serif;
+    background: #f5efe6;
+    min-height: 100vh;
+    padding: 44px 20px 60px;
+    position: relative;
+    overflow-x: hidden;
+  }
+
+  /* soft background blobs */
+  body::before {
+    content: '';
+    position: fixed;
+    width: 380px; height: 380px;
+    background: radial-gradient(circle, #fde8c8bb, transparent 70%);
+    top: -80px; right: -80px;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 0;
+  }
+  body::after {
+    content: '';
+    position: fixed;
+    width: 280px; height: 280px;
+    background: radial-gradient(circle, #c8dffebb, transparent 70%);
+    bottom: -60px; left: -60px;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .site-nav {
+    position: fixed;
+    top: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    justify-content: center;
+    z-index: 10;
+    background: rgba(255,255,255,0.92);
+    border: 1px solid rgba(148,163,184,0.18);
+    border-radius: 999px;
+    padding: 10px 16px;
+    box-shadow: 0 12px 30px rgba(148,163,184,0.12);
+  }
+  .site-nav a {
+    color: #334155;
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: color 0.2s ease, transform 0.2s ease;
+  }
+  .site-nav a:hover {
+    color: #0f172a;
+    transform: translateY(-1px);
+  }
+
+  h1 {
+    position: relative;
+    z-index: 1;
+    color: #8b4513;
+    font-size: clamp(1.6rem, 4vw, 2.4rem);
+    font-weight: 800;
+    text-align: center;
+    margin-bottom: 8px;
+    animation: slideDown .6s cubic-bezier(.34,1.56,.64,1) both;
+  }
+  .subtitle {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    color: #b06030;
+    font-size: .97rem;
+    font-weight: 500;
+    margin-bottom: 40px;
+    animation: slideDown .7s cubic-bezier(.34,1.56,.64,1) .08s both;
+  }
+
+  .container {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    justify-content: center;
+    gap: 22px;
+    flex-wrap: wrap;
+    max-width: 1080px;
+    margin: 0 auto;
+  }
+
+  .card {
+    width: 210px;
+    border-radius: 20px;
+    overflow: hidden;
+    background: #fff;
+    box-shadow: 0 8px 24px rgba(0,0,0,.11);
+    cursor: pointer;
+    text-decoration: none;
+    display: block;
+    transition: transform .28s cubic-bezier(.34,1.56,.64,1), box-shadow .28s ease;
+    animation: cardPop .6s cubic-bezier(.34,1.56,.64,1) both;
+  }
+
+  /* staggered entrance */
+  .card:nth-child(1) { animation-delay: .10s; }
+  .card:nth-child(2) { animation-delay: .18s; }
+  .card:nth-child(3) { animation-delay: .26s; }
+  .card:nth-child(4) { animation-delay: .34s; }
+  .card:nth-child(5) { animation-delay: .42s; }
+  .card:nth-child(6) { animation-delay: .50s; }
+
+  .card:hover {
+    transform: translateY(-12px) scale(1.05);
+    box-shadow: 0 20px 44px rgba(0,0,0,.18);
+  }
+  .card:active { transform: scale(.97); }
+
+  .top {
+    padding: 16px 14px 14px;
+    font-size: .95rem;
+    font-weight: 700;
+    color: #fff;
+    line-height: 1.35;
+    min-height: 72px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  /* shimmer bar */
+  .top::after {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%;
+    width: 60%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,.2), transparent);
+    transition: left .5s ease;
+  }
+  .card:hover .top::after { left: 150%; }
+
+  .bio      { background: linear-gradient(135deg, #ff7a18, #e05a00); }
+  .cs       { background: linear-gradient(135deg, #3b82f6, #1d4ed8); }
+  .pure-sci { background: linear-gradient(135deg, #0d9488, #065f57); }
+  .hist-geo { background: linear-gradient(135deg, #7c3aed, #4c1d95); }
+  .commerce { background: linear-gradient(135deg, #f59e0b, #b45309); }
+  .biz-math { background: linear-gradient(135deg, #22c55e, #15803d); }
+
+  .image-box {
+    padding: 22px 18px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #fff;
+    position: relative;
+  }
+  /* plus decorations */
+  .image-box::before, .image-box::after {
+    content: '✦';
+    position: absolute;
+    font-size: .65rem;
+    opacity: .25;
+    color: #888;
+  }
+  .image-box::before { top: 10px; left: 14px; }
+  .image-box::after  { bottom: 10px; right: 14px; }
+
+  .image-box img {
+    width: 90px;
+    height: 90px;
+    object-fit: contain;
+    transition: transform .3s ease;
+    filter: drop-shadow(0 4px 10px rgba(0,0,0,.12));
+  }
+  .card:hover .image-box img { transform: scale(1.12) translateY(-3px); }
+
+  /* click ripple */
+  .card { position: relative; }
+  .ripple {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255,255,255,.35);
+    transform: scale(0);
+    animation: rippleAnim .5s linear;
+    pointer-events: none;
+  }
+  @keyframes rippleAnim {
+    to { transform: scale(4); opacity: 0; }
+  }
+
+  @keyframes slideDown {
+    from { opacity:0; transform: translateY(-24px); }
+    to   { opacity:1; transform: translateY(0); }
+  }
+  @keyframes cardPop {
+    from { opacity:0; transform: translateY(36px) scale(.93); }
+    to   { opacity:1; transform: translateY(0) scale(1); }
+  }
+
+  .footer {
+    position: relative; z-index: 1;
+    text-align: center;
+    margin-top: 44px;
+    font-size: .8rem;
+    color: #b08060;
+    font-weight: 500;
+  }
+
+  @media (max-width: 520px) {
+    .card { width: 160px; }
+    .top  { font-size: .82rem; min-height: 60px; }
+    .image-box img { width: 70px; height: 70px; }
+    h1 { font-size: 1.4rem; }
+  }
+</style>
+</head>
+<body>
+  <nav class="site-nav">
+    <a href="indexmn.html">Home</a>
+    <a href="10th.html">10th</a>
+    <a href="12th.html">12th</a>
+    <a href="about.html">About</a>
+    <a href="contect.html">Contact</a>
+    <a href="login.html">Login</a>
+  </nav>
+
+<h1>Your 12th Group</h1>
+<p class="subtitle">Choose your group to explore subjects &amp; career paths 🎯</p>
+
+<div class="container">
+
+  <!-- 1. Maths Biology -->
+  <a class="card" href="10th.html?group=Biology" onclick="addRipple(event)">
+    <div class="top bio">Maths<br>Biology</div>
+    <div class="image-box">
+      <img src="https://cdn-icons-png.flaticon.com/512/2913/2913465.png" alt="Biology"/>
+    </div>
+  </a>
+
+  <!-- 2. Maths Computer Science -->
+  <a class="card" href="10th.html?group=Computer+Science" onclick="addRipple(event)">
+    <div class="top cs">Maths<br>Computer Science</div>
+    <div class="image-box">
+      <img src="https://cdn-icons-png.flaticon.com/512/1055/1055687.png" alt="Computer Science"/>
+    </div>
+  </a>
+
+  <!-- 3. Pure Science (replaces Arts) -->
+  <a class="card" href="10th.html?group=Pure+Science" onclick="addRipple(event)">
+    <div class="top pure-sci">Pure<br>Science</div>
+    <div class="image-box">
+      <img src="https://cdn-icons-png.flaticon.com/512/3850/3850284.png" alt="Pure Science"/>
+    </div>
+  </a>
+
+  <!-- 4. History & Geography (new) -->
+  <a class="card" href="10th.html?group=History+Geography" onclick="addRipple(event)">
+    <div class="top hist-geo">History &amp;<br>Geography</div>
+    <div class="image-box">
+      <img src="https://cdn-icons-png.flaticon.com/512/854/854878.png" alt="History Geography"/>
+    </div>
+  </a>
+
+  <!-- 5. Commerce -->
+  <a class="card" href="10th.html?group=Commerce" onclick="addRipple(event)">
+    <div class="top commerce">Commerce</div>
+    <div class="image-box">
+      <img src="https://cdn-icons-png.flaticon.com/512/3135/3135706.png" alt="Commerce"/>
+    </div>
+  </a>
+
+  <!-- 6. Business Maths (new) -->
+  <a class="card" href="10th.html?group=Business+Maths" onclick="addRipple(event)">
+    <div class="top biz-math">Business<br>Maths</div>
+    <div class="image-box">
+      <img src="https://cdn-icons-png.flaticon.com/512/2103/2103633.png" alt="Business Maths"/>
+    </div>
+  </a>
+
+</div>
+
+<p class="footer">🎓Career Guidance System · Empowering every student's future</p>
+
+<script>
+  function addRipple(e) {
+    const card = e.currentTarget;
+    const r = document.createElement('span');
+    r.className = 'ripple';
+    const rect = card.getBoundingClientRect();
+    const size = Math.max(rect.width, rect.height);
+    r.style.cssText = `width:${size}px;height:${size}px;left:${e.clientX - rect.left - size/2}px;top:${e.clientY - rect.top - size/2}px;`;
+    card.appendChild(r);
+    setTimeout(() => r.remove(), 600);
+  }
+</script>
+
+</body>
+</html>
